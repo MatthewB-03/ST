@@ -165,8 +165,25 @@ def resolveO(word, i):
 # Resolves the r character
 def resolveR(word, i):
 
-    # Not seen any examples of R becoming 'W' as of yet
-    return "m"
+    # Assuming 'rrr' is anything exept for an 'er'/'ur', or 'ere' sound
+    rrr = True
+ 
+    if (i != 0):
+
+        # E.g. Her, Here
+        if (word[i-1] == "e"):
+            rrr = False
+        
+        # E.g. Hurt
+        if (word[i-1] == "u"):
+            rrr = False
+        
+
+    # Return the character associated with the sound
+    if (rrr):
+        return "w"
+    else:
+        return "m"
 
 # Resolves the u character
 def resolveU(word, i):
